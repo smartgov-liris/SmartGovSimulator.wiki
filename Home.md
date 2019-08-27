@@ -7,5 +7,11 @@ This is a developer documentation, that will guide you through the simulator str
 # Table Of Contents
 1. [Get Started](Get-Started)
 2. [Create a SmartGov project](Create-a-SmartGov-project)
-3. [Build a simple graph](Simple-Graph)
-4. [Build Agents](Create-Agents)
+3. Core example
+   1. [Build a simple graph](Simple-Graph)
+   2. [Build Agents](Create-Agents)
+   3. [Running Simulations](Running-Simulations)
+4. Geo Example
+   1. [Build a geographical graph](Geographical-Graph)
+   2. [Build geographical agents](Geographical-Agents)
+   3. [Agents monitoring and testing](Agents-Monitoring-And-Testing)

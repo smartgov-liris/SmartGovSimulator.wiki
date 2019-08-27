@@ -40,7 +40,7 @@ Don't forget to import the required classes.
 Even if the name field is not really necessary, we'll see its interest in the next section.
 
 ## Register the Scenario
-Now, we need to register our Scenario in a new `SmartGovContext`, so that we will be able to instantiate it from its name in our configuration file.
+To load our scenario, we need to register it in a new `SmartGovContext`.
 
 To do so, create the following SmartGovContext extension : 
 ```java
@@ -57,29 +57,6 @@ public class TestContext extends SmartGovContext {
 
 }
 ```
-
-```java
-public class TestContext extends SmartGovContext {
-
-	public TestContext(String configFile) {
-		super(configFile);
-	}
-	
-	@Override
-	public Scenario loadScenario(String name) {
-		switch(name) {
-			case TestScenario.name:
-				return new TestScenario();
-			default:
-				return null;
-		}
-	}
-
-}
-```
-As mentioned earlier, the `name` field of a `Scenario` is not necessary, however it provides a cleaner way to register your scenarios.
-
-If you only have one scenario, you could simply use :
 
 ## Instantiate SmartGov
 

@@ -1,9 +1,18 @@
 # Build a simple graph
-Nodes are the first important structure of any SmartGov simulation. They are used to represent OSM nodes, buildings, parking spots are any other punctual object with which agents can interact with.
 
-Nodes can then be connected between them using Arcs. An Arc represents a structure that an agent can use to *travel* between nodes.
+Nodes are the first important structure of any SmartGov simulation. They are
+used to represent OSM nodes, buildings, parking spots are any other punctual
+object with which agents can interact with. They can even be used to represent
+more abstract concepts.
 
-Even if you are more likely to use some geolocalised nodes in your simulation, it's important to understand the behaviour of the simulator with basic nodes. Moreover, Nodes and GeoNodes instantiation are very similar. Also, basic Nodes and Arcs are the structures that extends SmartGov extensibility to complex problems.
+Nodes can then be connected between them using Arcs. An Arc represents a
+structure that an agent can use to *travel* between nodes.
+
+Even if you are more likely to use some geolocalised nodes in your simulation,
+it's important to understand the behaviour of the simulator with basic nodes.
+Moreover, Nodes and GeoNodes instantiation are very similar. Also, basic Nodes
+and Arcs are the structures that allow SmartGov extensibility to complex
+problems.
 
 This example will describe how you can instanciate the following graph, programmatically or using some JSON inputs.
 
@@ -29,7 +38,8 @@ Basically, a Node contains 3 information :
 - a list of incoming Arcs
 - a list of outgoing Arcs
 
-For the detailed API, check the complete [Node reference].
+For the detailed API, check the complete [Node
+reference](https://smartgov-liris.github.io/SmartGovSimulator/org/liris/smartgov/simulator/core/environment/graph/Node.html).
 
 ### Nodes Instantiation
 To create Nodes, add the following lines to the constructor of the [TestScenario](Create-a-SmartGov-project#create-a-scenario) : 

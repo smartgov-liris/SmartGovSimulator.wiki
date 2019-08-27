@@ -1,7 +1,7 @@
 # Get Started
 
-1. [Install and build the SmartGovSimulator](install-and-build-the-smartgovsimulator)
-2. The simulator structure
+1. [Install and build the SmartGovSimulator](#install-and-build-the-smartgovsimulator)
+2. [The simulator structure](#the-simulator-structure)
 
 ## Install and build the SmartGovSimulator
 The SmartGov simulator can be added to your project as a Gradle dependency. To do so : 
@@ -10,12 +10,11 @@ The SmartGov simulator can be added to your project as a Gradle dependency. To d
 
 To the `repositories` section, add : 
 ```
-mavenCentral artifactUrls: ["https://bio.informatik.uni-jena.de/repository/libs-release-oss/"]
 maven { url 'https://jitpack.io' }
 ```
 And, in the `dependencies`, add : 
 ```
-implementation 'com.github.PaulBreugnot:SmartGovSimulator:master-SNAPSHOT'
+implementation 'com.github.smartgov-liris:SmartGovSimulator:master-SNAPSHOT'
 ```
 
 All the SmartGov classes should now be available in your project.

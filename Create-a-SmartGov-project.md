@@ -6,7 +6,7 @@ This section assumes that you have already set up your Gradle project, and insta
 1. [Create a Scenario](#create-a-scenario)
 2. [Register the Scenario](#register-the-scenario)
 3. [Instantiate SmartGov](#instantiate-smartgov)
-4. [Introducing configuration file](#configuration-file)
+4. [Introducing the configuration file](#configuration-file)
 5. [Advanced Context And Scenarios management](#advanced-context-and-scenarios-management)
 
 ## Create a Scenario

@@ -19,17 +19,17 @@ public class TestScenario extends Scenario {
         public static final String name = "TestScenario"
 
 	@Override
-	public Collection<Node> buildNodes() {
+	public Collection<? extends Node> buildNodes() {
 		return new ArrayList<>();
 	}
 
 	@Override
-	public Collection<Arc> buildArcs() {
+	public Collection<? extends Arc> buildArcs() {
 		return new ArrayList<>();
 	}
 
 	@Override
-	public Collection<AbstractAgent<?>> buildAgents() {
+	public Collection<? extends Agent<?>> buildAgents() {
 		return new ArrayList<>();
 	}
 
@@ -63,17 +63,39 @@ public class TestContext extends SmartGovContext {
 }
 ```
 As mentioned earlier, the `name` field of a `Scenario` is not necessary, however it provides a cleaner way to register your scenarios.
+
+If you only have one scenario, you could simply use :
+```java
+public class TestContext extends SmartGovContext {
+
+	public TestContext(String configFile) {
+		super(configFile);
+	}
+	
+	@Override
+	public Scenario loadScenario(String name) {
+		return new TestScenario();
+	}
+
+}
+```
 ## Configuration file
 
 The SmartGov input configuration file is where you will specify simulation parameters such as the Scenario, the number of agents, the output folder, etc.
+
+Nothing is necessary in this file : it must be seen as a convenient way for
+users to specify input parameters.
 
 For now, we only need to specify a Scenario. So, at the root of your project, you can create a `testConfig.properties` file with the following content : 
 ```
 # Scenario
 scenario=TestScenario
 ```
+
+Notice that if you didn't use the name to load scenarios, has explained before,
+you don't need any configuration.
+
 The first line is an optional comment, and the extension doesn't matter. However, the syntax must correspond to [Java properties](https://docs.oracle.com/javase/8/docs/api/java/util/Properties.html).
-> This might change for a JSON input file that is mapped directly to a `Configuration` class that can be easily modified programmatically.
 
 ## Instantiate SmartGov
 Now, we need to create a SmartGov instance from our `Context`, that will read our config file, load the specified `Scenario`, that will itself build and add `Nodes`, `Arcs` and `Agents` to the context.
@@ -83,10 +105,10 @@ To do so, create a Java class with a main function as follow :
 public class SmartGovApp {
 
     public static void main(String[] args) {
-    	// Create a TestContext instance.
+    	// Creates a TestContext instance and loads the previous configuration.
     	TestContext context = new TestContext("./testConfig.properties");
     	
-    	// Create a SmartGov instance from the previous context, that will
+    	// Creates a SmartGov instance from the previous context, that will
     	// load TestScenario
         SmartGov smartGov = new SmartGov(context);
     }

@@ -4,7 +4,7 @@ For the sake of simplicity and because basic behaviour mechanisms have already
 been implemented in [a previous section](Create-Agents), we will use a simpler
 graph to illustrate our current problem : 
 
-<img src="geoGraph.png" width="200px"/>
+![Geographical Graph](geoGraph.png)
 
 The goal will be to represent those nodes using longitude / latitude coordinates. 
 Next, we will also see how we can make agents move in this new graph, **without modifying our original** [_shuttle behavior_](Create-Agents).

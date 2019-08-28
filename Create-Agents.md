@@ -100,7 +100,7 @@ updated with the shortest path between those nodes.
 ```java
 public class ShuttleBehavior extends MovingBehavior {
 	
-	public ShuttleBehavior(ShuttleBody agentBody, Node node1, Node node2, SmartGovContext context) {
+	public ShuttleBehavior(MovingAgentBody agentBody, Node node1, Node node2, SmartGovContext context) {
 		super(agentBody, node1, node2, context);
 	}
 }
@@ -132,7 +132,7 @@ that refresh the shuttle trajectory when it has reached its destination. To do
 so, you can update the `ShuttleBehavior` constructor as follow :
 
 ```java
-	public ShuttleBehavior(ShuttleBody agentBody, Node node1, Node node2, TestContext context) {
+	public ShuttleBehavior(MovingAgentBody agentBody, Node node1, Node node2, TestContext context) {
 		super(agentBody, node1, node2, context);
 		agentBody.addOnDestinationReachedListener((event) ->
 			// On destination reached, invert origin and destination to do the return trip
@@ -149,7 +149,8 @@ Notice the usage of Java lambda expressions to easily handle events.
 This is how your `ShuttleBehavior` class should look like for now : 
 ```java
 public class ShuttleBehavior extends MovingBehavior {
-	public ShuttleBehavior(ShuttleBody agentBody, Node node1, Node node2, TestContext context) {
+
+	public ShuttleBehavior(MovingAgentBody agentBody, Node node1, Node node2, TestContext context) {
 		super(agentBody, node1, node2, context);
 		agentBody.addOnDestinationReachedListener((event) ->
 			// On destination reached, invert origin and destination to do the return trip

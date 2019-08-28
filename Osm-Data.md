@@ -1,4 +1,4 @@
-#Introduction
+# Introduction
 
 [Open Street Map](https://wiki.openstreetmap.org/wiki/Main_Page) is a powerful
 and useful open geographical data resources that we can use in our simulation.
@@ -10,9 +10,9 @@ potential use one or several of all those features.
 SmartGov provides some utilities to pre-process and import OSM data directly in
 our simulation.
 
-#Preprocess data
+# Preprocess data
 
-##OSM file
+## OSM file
 
 This first thing that we need in as XML .osm file, that represent a region.
 

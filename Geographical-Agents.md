@@ -43,5 +43,3 @@ So, for now, let's build one agent, that makes round-trips between nodes 1 and 3
 ```
 
 You can now [run a simulation](Running-simulations#run-a-simulation) to ensure everything is ok.
-
-Also check the [next section]() to learn how to monitor the agents behavior and ensure that they are moving correctly.

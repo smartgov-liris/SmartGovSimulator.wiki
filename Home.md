@@ -14,4 +14,3 @@ This is a developer documentation, that will guide you through the simulator str
 4. Geo Example
    1. [Build a geographical graph](Geographical-Graph)
    2. [Build geographical agents](Geographical-Agents)
-   3. [Agents monitoring and testing](Agents-Monitoring-And-Testing)

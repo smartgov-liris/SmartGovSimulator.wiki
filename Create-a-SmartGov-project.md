@@ -81,13 +81,12 @@ public class SmartGovApp {
 ```
 You can now run your Java app from this main function, and you should obtain an output as follow : 
 ```
-13:45:58.359 [main] INFO  smartgov.SmartGov - Loading config from ./testConfig.properties
-13:45:58.362 [main] INFO  smartgov.SmartGov - Starting SmartGov
-13:45:58.362 [main] INFO  smartgov.SmartGov - Loading World for TestScenario
-13:45:58.362 [main] INFO  smartgov.SmartGov - 0 nodes added to SmartGovContext
-13:45:58.362 [main] INFO  smartgov.SmartGov - 0 arcs added to SmartGovContext
-13:45:58.362 [main] INFO  smartgov.SmartGov - 0 agents added to SmartGovContext
-13:45:58.362 [main] INFO  smartgov.SmartGov - Time to process simulation creation: 0 ms.
+06:38:04.393 [main] INFO  org.liris.smartgov.simulator.SmartGov - Starting SmartGov
+06:38:04.399 [main] INFO  org.liris.smartgov.simulator.SmartGov - Loading World for TestScenario
+06:38:04.400 [main] INFO  org.liris.smartgov.simulator.SmartGov - 0 nodes added to SmartGovContext
+06:38:04.400 [main] INFO  org.liris.smartgov.simulator.SmartGov - 0 arcs added to SmartGovContext
+06:38:04.582 [main] INFO  org.liris.smartgov.simulator.SmartGov - 0 agents added to SmartGovContext
+06:38:04.582 [main] INFO  org.liris.smartgov.simulator.SmartGov - Time to process simulation creation: 184 ms.
 ```
 
 If you do so, you have now built your first SmartGov project! However, it doesn't do much yet.

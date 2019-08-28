@@ -1,6 +1,8 @@
 In this part, we will see how to instantiate nodes and arcs in a geographical coordinate system.
 
-For the sake of simplicity and because basic behaviour mechanisms have already been implemented in [a previous section](Create-Agents), we will use a simpler graph to illustrate our current problem : 
+For the sake of simplicity and because basic behaviour mechanisms have already
+been implemented in [a previous section](Create-Agents), we will use a simpler
+graph to illustrate our current problem : 
 
 <img src="geoGraph.png" width="200px"/>
 
@@ -17,31 +19,29 @@ public class GeoScenario extends Scenario {
 	public static final String name = "geoTest";
 
 	@Override
-	public Collection<GeoNode> buildNodes(SmartGovContext context) {
-		
+	public Collection<? extends Node> buildNodes(SmartGovContext context) {
 		return new ArrayList<>();
 	}
 
 	@Override
-	public Collection<GeoArc> buildArcs(SmartGovContext context) {
-		
+	public Collection<? extends Arc> buildArcs(SmartGovContext context) {
 		return new ArrayList<>();
 	}
 
 	@Override
-	public Collection<Agent<?>> buildAgents(SmartGovContext context) {
-		
+	public Collection<? extends Agent<?>> buildAgents(SmartGovContext context) {
 		return new ArrayList<>();
 	}
+
 }
 ```
 
-And register it in the [previously created](Create-a-SmartGov-project#register-the-scenario) `TestScenario` as follow : 
+And register it in the [previously created](Create-a-SmartGov-project#register-the-scenario) `TestContext` as follow : 
 ```java
 public class TestContext extends SmartGovContext {
 
-	public TestContext(String configFile) {
-		super(configFile);
+	public TestContext() {
+		super("./testConfig.properties");
 	}
 	
 	@Override
@@ -49,7 +49,7 @@ public class TestContext extends SmartGovContext {
 		switch(name) {
 			case TestScenario.name:
 				return new TestScenario();
-			case GeoScenarion.name:
+			case GeoScenario.name:
 				return new GeoScenario();
 			default:
 				return null;
@@ -76,37 +76,31 @@ Now, in the usual `buildNodes` function, let's create 4 nodes with longitude / l
 		nodes.add(
 			new GeoNode(
 				"1",
-				new Coordinate(4.8680849, 45.7829296)
+				new LatLon(45.7829296, 4.8680849)
 				)
 			);
 		nodes.add(
 			new GeoNode(
 				"2",
-				new Coordinate(4.8648563, 45.7822063)
+				new LatLon(45.7822063, 4.8648563)
 				)
 			);
 		nodes.add(
 			new GeoNode(
 				"3",
-				new Coordinate(4.865034, 45.7842329)
+				new LatLon(45.7842329, 4.865034)
 				)
 			);
 		nodes.add(
 			new GeoNode(
 				"4",
-				new Coordinate(4.8673742, 45.7844936)
+				new LatLon(45.7844936, 4.8673742)
 				)
 			);
 		
 		return nodes;
 	}
 ```
-
-Nothing really complicated, but notice that :
-- Coordinates are given in longitude / latitude order
-- The `Coordinate` class is imported from `import org.locationtech.jts.geom.Coordinate;`.
-Depending on your IDE (or if you are building the project with `./gradlew build`), Gradle might complain about `error: package org.locationtech.jts.geom does not exist.` If it is the case, simply add the following statement in your `build.gradle`, in the dependencies section : 
-> implementation 'org.locationtech.jts:jts-core:1.16.1'
 
 # Create arcs
 

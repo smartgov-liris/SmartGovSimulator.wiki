@@ -10,7 +10,7 @@ This is a developer documentation, that will guide you through the simulator str
 3. Core example
    1. [Build a simple graph](Simple-Graph)
    2. [Build Agents](Create-Agents)
-   3. [Running Simulations](Running-Simulations)
+   3. [Running Simulations](Running-simulations)
 4. Geo Example
    1. [Build a geographical graph](Geographical-Graph)
    2. [Build geographical agents](Geographical-Agents)

@@ -50,6 +50,10 @@ To do so, create the following function in your `TestScenario` :
 	}
 ```
 
+> To build the project from the Gradle CLI, you might need to add
+> `implementation 'org.apache.logging.log4j:log4j-core:2.12.1'`
+> to your `build.gradle` file.
+
 and call it from your `buildAgents` function : 
 ```java
 	@Override

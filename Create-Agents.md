@@ -100,7 +100,7 @@ updated with the shortest path between those nodes.
 ```java
 public class ShuttleBehavior extends MovingBehavior {
 	
-	public ShuttleBehavior(ShuttleBody agentBody, Node node1, Node node2, TestContext context) {
+	public ShuttleBehavior(ShuttleBody agentBody, Node node1, Node node2, SmartGovContext context) {
 		super(agentBody, node1, node2, context);
 	}
 }
@@ -207,7 +207,8 @@ To add agents to our context, let's implement the [buildAgents]() function.
 						shuttleBody,
 						context.nodes.get("0"),
 						context.nodes.get("4"),
-						(TestContext) context)
+						context
+					)
 				)
 			);
 			
@@ -222,7 +223,8 @@ To add agents to our context, let's implement the [buildAgents]() function.
 						shuttleBody,
 						context.nodes.get("1"),
 						context.nodes.get("3"),
-						(TestContext) context)
+						context
+					)
 				)
 			);
 		

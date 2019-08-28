@@ -1,9 +1,9 @@
 # Introduction
 
 [Open Street Map](https://wiki.openstreetmap.org/wiki/Main_Page) is a powerful
-and useful open geographical data resources that we can use in our simulation.
+and useful open geographical data source that we can use in our simulation.
 
-Open Stree Map contains data about many features : roads, buildings, cycleways,
+Open Street Map contains data about many features : roads, buildings, cycleways,
 public transports, centers of interest and activities... A model could
 potential use one or several of all those features.
 
@@ -14,7 +14,7 @@ our simulation.
 
 ## OSM file
 
-This first thing that we need in as XML .osm file, that represent a region.
+This first thing that we need in as XML .osm file, that represents a region.
 
 [Many options](https://wiki.openstreetmap.org/wiki/Downloading_data) exist to
 download OSM data. However, [GEOFABRIK](http://download.geofabrik.de/) is an
@@ -47,12 +47,12 @@ From there, a single command line will extract the required data for us :
 bzcat rhone-alpes-latest.osm.bz2 | osmosis --read-xml enableDateParsing=no file=- --bounding-box top=46.146 left=4.4 bottom=45.43 right=5.46 --tf accept-ways highway=* --used-node --write-xml lyon.osm
 ```
 where :
-- rhone-alpes-latest.osm.bz2 is the file downloaded from GEOFABRIK
-- lyon.osm is our output filtered data
+- `rhone-alpes-latest.osm.bz2` is the file downloaded from GEOFABRIK
+- `lyon.osm` is our output filtered data
 - `top`, `left`, `bottom`, `right` represents the bounding box of the area we
 	want to extract, in latitude / longitude
 -  `--tf accept-ways highway=* --used-node` is a tag filter that allows us to
-	clean our data a bit before other processes : here, we only keep [OSM
+	clean our data before other processes : here, we only keep [OSM
 	highways](https://wiki.openstreetmap.org/wiki/Highways) and nodes that
 	belong to them. **Do not use this if you want to keep other features**, such
 	as buildings. Other examples are available in the [Osmosis
@@ -70,7 +70,7 @@ filtering.
 The nodes file should have the following general form :
 ```json
 [ {
-	"id": "",
+	"id": "1",
 	"tags": {
 		"key": "value",
 		...

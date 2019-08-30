@@ -16,3 +16,4 @@ This is a developer documentation, that will guide you through the simulator str
    2. [Build geographical agents](Geographical-Agents)
 5. Working with OSM
    1. [OSM Data](Osm-Data)
+   2. [Dead Ends Fix](Dead-Ends-Fix)

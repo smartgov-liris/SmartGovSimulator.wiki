@@ -6,17 +6,17 @@ method to fix cases that can cause agents to be stuck in the OSM graph.
 
 # Examples
 
-The two following graphs show situation that we consider as simple dead ends.
+The two following graphs show situations that we consider as simple dead ends.
 Nodes 1 and 2 can be connected to anything. Node 4 is considered as a dead end,
-and node 3 is optional but represented for illustation purposed.
+and node 3 is optional but represented for illustration purposes.
 
 ![Dead End 1](dead_end1.png)
 
 ![Dead End 2](dead_end2.png)
 
-In terms of OSM representation, the 2->3->4 ways would be tagged as [oneway
+In terms of OSM representation, the 2->3->4 way would be tagged as [oneway
 roads](https://wiki.openstreetmap.org/wiki/Key:oneway). Even if it has been
-encountered several time in practice, notice that such situations are
+encountered several times in practice, notice that such situations are
 impossible in real life : a dead end can't be oneway, otherwise cars would be
 indefinitely stuck in it. Either it's not a real dead end (there is an "out"
 path), or it is not really oneway.
@@ -49,7 +49,8 @@ other methods.
 
 In that case, node 4 could look as a dead end. However, because it's possible
 to go to node 3 from node 4 and to node 4 from node 3, the algorithm does not
-detect it as a dead end whereas an agent would be stuck in the simulation.
+detect it as a dead end even if an agent would be stuck in that part of the
+graph.
 
 ## Cycle
 

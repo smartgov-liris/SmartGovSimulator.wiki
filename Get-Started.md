@@ -34,7 +34,21 @@ Each SmartGov instance is constituted by two main components :
 `Node`s and `Arc`s describe a `Graph` navigable by agents.
 
 To do so, each `Agent` is actually constituted by :
-- an head, that is the actual `Agent` instance. It represents the agent "mind", its behaviour. The `Plan` is a list of `Node`s to cross to go from the agent origin to its destination.
-- The `AgentBody` is the part of the `Agent` that physically interact with the environment, performing actions such as `MOVE` or `IDLE`. It is associated to a `Mover`, that is used to move between `Node`s in the `Plan`. The `Mover` can for example represent a car mover, but it can represent many other abstract concepts.
+- an head, that is the actual `Agent` instance. It represents the agent "mind", its behavior.- The `AgentBody` is the part of the `Agent` that physically interact with the environment, performing actions such as `MOVE` or `WAIT`.
+
+
+The `MovingAgentBody` is a first implementation level of `AgentBody`, that
+provides convenient methods for classic *move* actions. It is associated to a
+`Mover`, that is used to move between `Node`s in the `Plan`. The `Mover` can
+for example represent a car mover, but it can represent many other abstract
+concepts.
+
+The `Plan` is a list of `Node`s to cross to go from the agent origin to its destination.
+
+The `MovingBehavior` defines convenient methods to automatically compute
+trajectories between origin and destination nodes. The behavior can be
+refreshed with new origin / destination at any time, even if the agent has not
+reached its destination yet : those mechanisms should be detailed in the
+concrete behavior implementation.
 
 Now that you should be familiar with the core concept of the simulation, you can go to the [next section](Create-a-SmartGov-project) to learn how to create your first SmartGov project.

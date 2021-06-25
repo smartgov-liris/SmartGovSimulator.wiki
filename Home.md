@@ -1,4 +1,4 @@
-# Smartgov-liris organisation DashBoard
+# Smartgov-liris organisation landing page
 
  * [ALL smartgov-liris issues](https://github.com/issues?q=is%3Aopen+is%3Aissue+archived%3Afalse+user%3Asmartgov-liris).
 
